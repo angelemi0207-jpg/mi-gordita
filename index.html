@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi Gordita ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.card {
+    text-align: center;
+    padding: 30px;
+    border-radius: 20px;
+    background: #111;
+    box-shadow: 0 0 30px rgba(255, 0, 100, 0.5);
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+    z-index: 10;
+}
+
+h1 { color: #ff4d6d; }
+h2 { color: #ffb3c1; font-weight: normal; }
+
+p { font-size: 18px; }
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.2s;
+}
+
+button:hover { transform: scale(1.1); }
+
+.yes { background: #ff4d6d; color: white; }
+.no { background: #333; color: white; position: absolute; }
+
+#bigHeart {
+    font-size: 90px;
+    animation: pop 1.5s ease-in-out infinite;
+    display: none;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.8); opacity: 0.6; }
+}
+
+#message {
+    display: none;
+    margin-top: 15px;
+    font-size: 16px;
+    color: #ffb3c1;
+    line-height: 1.6;
+}
+
+#timer {
+    display: none;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.heart {
+    position: absolute;
+    top: -20px;
+    color: #ff4d6d;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b7a3c4c7a.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Crystal ❤️</h1>
+    <h2>Mi Gordita</h2>
+
+    <p>¿Quieres ser mi San Valentín?</p>
+
+    <button class="yes" onclick="sayYes()">Sí 💖</button>
+    <button class="no" id="noBtn">No 😶</button>
+
+    <div id="bigHeart">❤️</div>
+
+    <div id="message">
+        Mi gordita hermosa 💕<br><br>
+        Gracias por decir que sí, por quedarte y por elegirme.<br>
+        Desde aquel 02 de agosto mi mundo cambió,<br>
+        porque tú eres mi lugar seguro.<br><br>
+        Te amo más de lo que puedo explicar ❤️
+    </div>
+
+    <div id="timer"></div>
+</div>
+
+<script>
+const music = document.getElementById("music");
+const bigHeart = document.getElementById("bigHeart");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const timer = document.getElementById("timer");
+
+const startDate = new Date(2024, 7, 2);
+let timerInterval;
+
+function updateTimer() {
+    const now = new Date();
+    let diff = Math.floor((now - startDate) / 1000);
+
+    const d = Math.floor(diff / 86400);
+    diff %= 86400;
+    const h = Math.floor(diff / 3600);
+    diff %= 3600;
+    const m = Math.floor(diff / 60);
+    const s = diff % 60;
+
+    timer.innerHTML =
+        `Llevamos juntos:<br>${d} días ${h} horas ${m} minutos ${s} segundos ❤️`;
+}
+
+function sayYes() {
+    music.play();
+    bigHeart.style.display = "block";
+
+    setTimeout(() => {
+        bigHeart.style.display = "none";
+        message.style.display = "block";
+        timer.style.display = "block";
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
+    }, 2500);
+}
+
+noBtn.addEventListener("click", () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 120 - 60;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (15 + Math.random() * 20) + "px";
+    h.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+}, 300);
+</script>
+
+</body>
+</html>
